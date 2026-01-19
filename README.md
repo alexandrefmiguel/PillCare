@@ -1,65 +1,163 @@
-# Welcome to your Expo app 👋
+# 💊 PillCare
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile para gerenciamento de medicamentos e lembretes de medicação. Desenvolvido com React Native e Expo, o PillCare ajuda você a nunca mais esquecer de tomar seus remédios.
 
-## Get started
+## 📱 Sobre o Projeto
 
-To start the app, in your terminal run:
+O PillCare é uma solução completa para Promover Autonomia Medicamentosa de Idosos através de App Acessível
+
+- 📝 **Cadastre medicamentos** com informações detalhadas (nome, dosagem, instruções)
+- ⏰ **Configure horários** personalizados para cada medicamento
+- 🔔 **Receba notificações** lembrando quando é hora de tomar seus remédios
+- ✅ **Registre quando tomou** cada medicamento
+- 📊 **Acompanhe o histórico** de medicações
+- 📸 **Adicione fotos** dos medicamentos para fácil identificação
+- 🎨 **Organize por cores** para visualização rápida
+
+## 🚀 Tecnologias
+
+- **React Native** 0.81.4
+- **Expo** ~54.0.10
+- **TypeScript** 5.9.2
+- **Expo Router** - Roteamento baseado em arquivos
+- **SQLite** - Banco de dados local
+- **Expo Notifications** - Sistema de notificações
+- **React Navigation** - Navegação entre telas
+
+## 📋 Pré-requisitos
+
+Antes de começar, certifique-se de ter instalado:
+
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/) (opcional, mas recomendado)
+- Para iOS: [Xcode](https://developer.apple.com/xcode/) (apenas no macOS)
+- Para Android: [Android Studio](https://developer.android.com/studio)
+
+## 🛠️ Instalação
+
+1. **Clone o repositório**
+   ```bash
+   git clone <url-do-repositorio>
+   cd PillCare
+   ```
+
+2. **Instale as dependências**
+   ```bash
+   npm install
+   ```
+
+3. **Inicie o servidor de desenvolvimento**
+   ```bash
+   npm run start
+   ```
+
+4. **Execute o app**
+   - Pressione `a` para abrir no Android Emulator
+   - Pressione `i` para abrir no iOS Simulator
+   - Escaneie o QR code com o app Expo Go no seu dispositivo físico
+
+## 📱 Scripts Disponíveis
 
 ```bash
+# Iniciar servidor de desenvolvimento
 npm run start
+
+# Executar no Android
+npm run android
+
+# Executar no iOS
+npm run ios
+
+# Executar na web
+npm run web
+
+# Verificar código com ESLint
+npm run lint
+
+# Criar preview build
+npm run draft
+
+# Criar development builds
+npm run development-builds
+
+# Deploy para produção
+npm run deploy
 ```
 
-In the output, you'll find options to open the app in:
+## 🏗️ Estrutura do Projeto
 
-- [a development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [an Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [an iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Workflows
-
-This project is configured to use [EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) to automate some development and release processes. These commands are set up in [`package.json`](./package.json) and can be run using NPM scripts in your terminal.
-
-### Previews
-
-Run `npm run draft` to [publish a preview update](https://docs.expo.dev/eas/workflows/examples/publish-preview-update/) of your project, which can be viewed in Expo Go or in a development build.
-
-### Development Builds
-
-Run `npm run development-builds` to [create a development build](https://docs.expo.dev/eas/workflows/examples/create-development-builds/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/create-development-builds/#prerequisites) to ensure you have the correct emulator setup on your machine.
-
-### Production Deployments
-
-Run `npm run deploy` to [deploy to production](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/#prerequisites) to ensure you're set up to submit to the Apple and Google stores.
-
-## Hosting
-
-Expo offers hosting for websites and API functions via EAS Hosting. See the [Getting Started](https://docs.expo.dev/eas/hosting/get-started/) guide to learn more.
-
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+PillCare/
+├── app/                    # Rotas e telas (Expo Router)
+│   ├── (tabs)/            # Navegação por abas
+│   │   ├── index.tsx      # Tela inicial (medicamentos de hoje)
+│   │   └── historico.tsx  # Histórico de medicações
+│   └── medicamento/       # Telas de medicamentos
+│       ├── cadastrar.tsx  # Cadastro de novo medicamento
+│       └── [id].tsx       # Detalhes do medicamento
+├── components/            # Componentes reutilizáveis
+│   ├── common/           # Componentes comuns
+│   ├── medicamento/      # Componentes específicos de medicamentos
+│   └── ui/               # Componentes de UI
+├── services/             # Serviços e lógica de negócio
+│   ├── database.ts       # Operações do banco de dados
+│   └── notificationService.ts  # Gerenciamento de notificações
+├── hooks/                # Custom hooks
+├── types/                # Definições TypeScript
+├── constants/            # Constantes e temas
+├── assets/               # Imagens e recursos estáticos
+└── scripts/              # Scripts utilitários
+    └── generate-assets.py  # Gerador de assets do app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📦 Funcionalidades Principais
 
-## Learn more
+### Gerenciamento de Medicamentos
+- Cadastro completo com nome, dosagem e instruções
+- Sistema de cores para organização visual
+- Upload de fotos dos medicamentos
+- Ativação/desativação de medicamentos
 
-To learn more about developing your project with Expo, look at the following resources:
+### Agendamento
+- Múltiplos horários por medicamento
+- Seleção de dias da semana
+- Notificações automáticas
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Registro e Histórico
+- Marcação de medicamentos tomados
+- Histórico completo de medicações
+- Status visual (pendente, tomado, atrasado)
 
-## Join the community
+## 🔔 Notificações
 
-Join our community of developers creating universal apps.
+O app utiliza o sistema de notificações do Expo para enviar lembretes. Certifique-se de conceder as permissões necessárias quando solicitado.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🗄️ Banco de Dados
+
+O PillCare utiliza SQLite local para armazenar todos os dados. O banco de dados é criado automaticamente na primeira execução do app.
+
+## 📄 Licença
+
+Este projeto está sob a licença 0BSD.
+
+## 👤 Autor
+
+**miguell021**
+
+- Expo: [@miguell021](https://expo.dev/@miguell021)
+- Bundle ID: `com.miguell021.appPillCare`
+
+## 📚 Recursos Úteis
+
+- [Documentação do Expo](https://docs.expo.dev/)
+- [Documentação do React Native](https://reactnative.dev/)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+- [EAS Build](https://docs.expo.dev/build/introduction/)
+
+## ⚠️ Notas Importantes
+
+- Este app é uma ferramenta de apoio e não substitui orientação médica profissional
+- Sempre consulte um médico antes de iniciar ou modificar qualquer tratamento medicamentoso
+- As notificações dependem das configurações do dispositivo e podem ser afetadas por economizadores de bateria
+
