@@ -1,9 +1,8 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
+import { Colors, Fontes, Tamanhos } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
@@ -13,21 +12,46 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        tabBarInactiveTintColor: Colors[colorScheme ?? 'light'].tabIconDefault,
+        headerShown: true,
+        headerTitleStyle: {
+          fontSize: Fontes.subtitulo,
+          fontWeight: '600',
+        },
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          height: 70,
+          paddingTop: 8,
+          paddingBottom: 12,
+        },
+        tabBarLabelStyle: {
+          fontSize: Fontes.pequeno,
+          fontWeight: '500',
+        },
+        tabBarIconStyle: {
+          marginBottom: 2,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Medicamentos',
+          headerTitle: 'Meus Medicamentos',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={Tamanhos.iconeGrande} name="house.fill" color={color} />
+          ),
+          tabBarAccessibilityLabel: 'Tela principal de medicamentos',
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="historico"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Histórico',
+          headerTitle: 'Meu Histórico',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={Tamanhos.iconeGrande} name="paperplane.fill" color={color} />
+          ),
+          tabBarAccessibilityLabel: 'Histórico dos medicamentos',
         }}
       />
     </Tabs>

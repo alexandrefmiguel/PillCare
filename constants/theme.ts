@@ -1,29 +1,80 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export const Cores = {
+  primaria: '#1565C0',
+  secundaria: '#4CAF50',
+  alerta: '#F57C00',
+  perigo: '#D32F2F',
+  sucesso: '#4CAF50',
+  fundo: '#FFFFFF',
+  fundoSecundario: '#F5F5F5',
+  texto: '#212121',
+  textoSecundario: '#616161',
+  textoClaro: '#FFFFFF',
+  borda: '#E0E0E0',
+  desabilitado: '#BDBDBD',
+};
+
+export const CoresMedicamento = [
+  '#1565C0',
+  '#4CAF50',
+  '#F57C00',
+  '#9C27B0',
+  '#E91E63',
+  '#00BCD4',
+  '#795548',
+  '#607D8B',
+] as const;
+
+export const Fontes = {
+  titulo: 28,
+  subtitulo: 22,
+  corpo: 18,
+  botao: 20,
+  label: 16,
+  pequeno: 14,
+};
+
+export const Espacamento = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+};
+
+export const Tamanhos = {
+  botaoMinimo: 56,
+  touchTarget: 48,
+  iconePequeno: 24,
+  iconeGrande: 32,
+  raio: 12,
+  raioGrande: 16,
+};
+
+const tintColorLight = '#1565C0';
+const tintColorDark = '#64B5F6';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#212121',
+    background: '#FFFFFF',
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: '#616161',
+    tabIconDefault: '#616161',
     tabIconSelected: tintColorLight,
+    card: '#FFFFFF',
+    border: '#E0E0E0',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#FAFAFA',
+    background: '#121212',
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: '#9E9E9E',
+    tabIconDefault: '#9E9E9E',
     tabIconSelected: tintColorDark,
+    card: '#1E1E1E',
+    border: '#333333',
   },
 };
 
